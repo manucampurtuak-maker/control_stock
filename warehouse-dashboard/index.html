@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – Warehouse Control System</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="assets/js/chart.umd.min.js"></script>
+</head>
+<body data-page="dashboard">
+
+  <div id="sidebar-container"></div>
+
+  <div class="main-wrapper">
+    <div id="header-container"></div>
+
+    <main class="page-content">
+
+      <!-- Summary Cards -->
+      <div class="summary-grid">
+        <!-- Total Produk -->
+        <div class="summary-card">
+          <div class="sc-top">
+            <div class="sc-icon"><img src="assets/img/icon-box.svg" alt="icon" /></div>
+            <div class="sc-meta">
+              <div class="sc-label">TOTAL PRODUK</div>
+              <div class="sc-value" id="val-total-produk">128</div>
+              <div class="sc-sub">Jenis Produk</div>
+            </div>
+          </div>
+          <div class="sc-footer">
+            <a class="sc-link" href="pages/barang.html">Lihat Semua
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </div>
+        <!-- Total Stok -->
+        <div class="summary-card">
+          <div class="sc-top">
+            <div class="sc-icon"><img src="assets/img/icon-stok.svg" alt="icon" /></div>
+            <div class="sc-meta">
+              <div class="sc-label">TOTAL STOK</div>
+              <div class="sc-value" id="val-total-stok">12,350</div>
+              <div class="sc-sub">Kg</div>
+            </div>
+          </div>
+          <div class="sc-footer">
+            <a class="sc-link" href="pages/barang.html">Lihat Detail
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </div>
+        <!-- Barang Masuk -->
+        <div class="summary-card">
+          <div class="sc-top">
+            <div class="sc-icon"><img src="assets/img/icon-masuk.svg" alt="icon" /></div>
+            <div class="sc-meta">
+              <div class="sc-label">BARANG MASUK</div>
+              <div class="sc-value" id="val-masuk">230</div>
+              <div class="sc-sub">Kg</div>
+            </div>
+          </div>
+          <div class="sc-footer">
+            <a class="sc-link" href="pages/stok_masuk.html">Lihat Semua
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </div>
+        <!-- Barang Keluar -->
+        <div class="summary-card">
+          <div class="sc-top">
+            <div class="sc-icon"><img src="assets/img/icon-keluar.svg" alt="icon" /></div>
+            <div class="sc-meta">
+              <div class="sc-label">BARANG KELUAR</div>
+              <div class="sc-value" id="val-keluar">185</div>
+              <div class="sc-sub">Kg</div>
+            </div>
+          </div>
+          <div class="sc-footer">
+            <a class="sc-link" href="pages/stok_keluar.html">Lihat Detail
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Grid: Chart (dark) | Pie (white) | Right Column -->
+      <div class="main-grid">
+
+        <!-- Line Chart - DARK -->
+        <div class="card-dark line-chart-card">
+          <div class="card-header-dark">
+            <div class="card-title-dark">Barang Masuk &amp; Keluar Mingguan</div>
+            <div class="chart-filter chart-filter-dark">
+              <span class="chart-filter-btn active">7 Hari Terakhir
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="chart-wrapper"><canvas id="weeklyChart"></canvas></div>
+            <div class="chart-legend-dark">
+              <div class="chart-legend-item"><span class="cl-dot" style="background:#e02020"></span> Barang Masuk</div>
+              <div class="chart-legend-item"><span class="cl-dot" style="background:#5b8def"></span> Barang Keluar</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pie Chart - WHITE -->
+        <div class="card pie-card">
+          <div class="card-header">
+            <div class="card-title">Kategori Stok Barang</div>
+          </div>
+          <div class="pie-wrapper"><canvas id="pieChart"></canvas></div>
+          <div class="pie-legend">
+            <div class="pie-legend-item"><div class="pie-dot" style="background:#e02020"></div> Bahan Baku</div>
+            <div class="pie-legend-item"><div class="pie-dot" style="background:#1a3460"></div> Produk Jadi</div>
+            <div class="pie-legend-item"><div class="pie-dot" style="background:#2563eb"></div> Bahan Tambahan</div>
+          </div>
+        </div>
+
+        <!-- Right column: Stok Rendah (white) + Alerts (dark) -->
+        <div class="right-column">
+
+          <!-- Stok Rendah - white card -->
+          <div class="card stok-rendah-card">
+            <div class="srk-content">
+              <div>
+                <div class="srk-title">Stok Rendah</div>
+                <div class="srk-num"><span id="alert-count">15</span> <span class="srk-unit">Item</span></div>
+              </div>
+              <div class="srk-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                  <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alerts - dark card -->
+          <div class="card-dark alerts-card">
+            <div class="alerts-header">
+              <span class="alerts-title">Alerts</span>
+              <div class="alerts-more"><span></span><span></span><span></span></div>
+            </div>
+
+            <div class="alerts-section-label">Stok Hampir Habis:</div>
+            <div id="alert-list" class="alerts-list"></div>
+
+            <div class="info-terbaru">
+              <div class="info-terbaru-title">Info Terbaru</div>
+              <div class="info-terbaru-text">Barang Baru Masuk:<br>Glycerin Batch GL-210</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Tabel Daftar Stok -->
+      <div class="table-section">
+        <div class="table-header">
+          <h3>Daftar Stok Barang</h3>
+          <div class="table-controls">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="search-input" placeholder="Cari Barang..." />
+            </div>
+            <div class="filter-tabs">
+              <span class="filter-tab active" data-filter="semua">Semua</span>
+              <span class="filter-tab" data-filter="Bahan Baku">Bahan Baku</span>
+              <span class="filter-tab" data-filter="Produk Jadi">Produk Jadi</span>
+              <span class="filter-tab" data-filter="Bahan Tambahan">Bahan</span>
+            </div>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nomor Material</th>
+                <th>Nama Barang</th>
+                <th>Stok</th>
+                <th>User</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="stok-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      <span>© 2024 PT. Sinarmas Oleechemical. All rights reserved.</span>
+      <div class="footer-logo"><img src="assets/img/logosinarmas.png" alt="Sinarmas" /></div>
+    </footer>
+  </div>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Barang – Warehouse Control System</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body data-page="barang">
+
+  <div id="sidebar-container"></div>
+
+  <div class="main-wrapper">
+    <div id="header-container"></div>
+
+    <main class="page-content">
+
+      <div class="page-header">
+        <div>
+          <h2>Data Barang</h2>
+          <p>Kelola semua data barang di gudang</p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export Excel
+          </button>
+          <button class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Tambah Barang
+          </button>
+        </div>
+      </div>
+
+      <div class="summary-grid" style="margin-bottom:20px">
+        <div class="summary-card">
+          <div class="summary-icon icon-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a1 1 0 00-1 1v12a1 1 0 001 1h16a1 1 0 001-1V8a1 1 0 00-1-1z"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+          </div>
+          <div class="summary-info">
+            <div class="summary-label">Total Item</div>
+            <div class="summary-value">10</div>
+            <div class="summary-sub">Jenis barang</div>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon icon-green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="summary-info">
+            <div class="summary-label">Status Aman</div>
+            <div class="summary-value">5</div>
+            <div class="summary-sub">Stok memadai</div>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon icon-yellow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="12" r="10"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="summary-info">
+            <div class="summary-label">Stok Rendah</div>
+            <div class="summary-value">1</div>
+            <div class="summary-sub">Perlu perhatian</div>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon icon-red">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          </div>
+          <div class="summary-info">
+            <div class="summary-label">Stok Kritis</div>
+            <div class="summary-value">4</div>
+            <div class="summary-sub">Di bawah minimum</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="full-card">
+        <div class="table-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="search-input" placeholder="Cari kode atau nama barang..." />
+          </div>
+          <div class="filter-tabs">
+            <span class="filter-tab active" data-filter="semua">Semua</span>
+            <span class="filter-tab" data-filter="Bahan Baku">Bahan Baku</span>
+            <span class="filter-tab" data-filter="Produk Jadi">Produk Jadi</span>
+            <span class="filter-tab" data-filter="Bahan Tambahan">Bahan Tambahan</span>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr><th>No Material</th><th>Nama Barang</th><th>Stok</th><th>User</th><th>Status</th></tr>
+            </thead>
+            <tbody id="stok-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        &copy; 2024 <span>PT. Sinarmas Oleochemical</span>. All rights reserved.
+      </div>
+      <span>Warehouse Control System v1.0</span>
+    </footer>
+  </div>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

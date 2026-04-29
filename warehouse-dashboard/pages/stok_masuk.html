@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stok Masuk – Warehouse Control System</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body data-page="stok-masuk">
+
+  <div id="sidebar-container"></div>
+
+  <div class="main-wrapper">
+    <div id="header-container"></div>
+
+    <main class="page-content">
+
+      <div class="page-header">
+        <div>
+          <h2>Stok Masuk</h2>
+          <p>Riwayat dan pencatatan barang masuk ke gudang</p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export
+          </button>
+          <button class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Input Stok Masuk
+          </button>
+        </div>
+      </div>
+
+      <div class="summary-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px">
+        <div class="summary-card">
+          <div class="summary-icon icon-green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 10l7-7 7 7"/></svg>
+          </div>
+          <div class="summary-info">
+            <div class="summary-label">Transaksi Hari Ini</div>
+            <div class="summary-value" id="total-masuk-hari">–</div>
+            <div class="summary-sub">Transaksi masuk</div>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon icon-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v4H3zM3 10h18v11H3z"/></svg>
+          </div>
+          <div class="summary-info">
+            <div class="summary-label">Total Transaksi</div>
+            <div class="summary-value" id="total-masuk-semua">–</div>
+            <div class="summary-sub">Semua periode</div>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon icon-yellow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="1"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div class="summary-info">
+            <div class="summary-label">Total Qty Masuk</div>
+            <div class="summary-value" id="total-masuk-qty">–</div>
+            <div class="summary-sub">Semua periode</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-header">
+          <div class="card-title">Form Input Stok Masuk</div>
+          <span style="font-size:11px;color:var(--text-muted)">Isi data dengan lengkap dan benar</span>
+        </div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Tanggal Masuk</label>
+              <input type="date" class="form-control" value="2024-05-23" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kode Barang</label>
+              <select class="form-control">
+                <option value="">-- Pilih Barang --</option>
+                <option>CH-001 – Asam Stearat</option>
+                <option>GL-102 – Gliserin</option>
+                <option>PF-210 – Sabun Cair</option>
+                <option>FA-305 – Asam Lemak</option>
+                <option>SF-112 – Sorbitol</option>
+                <option>EM-234 – Ethanol</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Jumlah</label>
+              <input type="number" class="form-control" placeholder="Masukkan jumlah..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Satuan</label>
+              <select class="form-control">
+                <option>Kg</option><option>Liter</option><option>Pcs</option><option>Ton</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Supplier</label>
+              <input type="text" class="form-control" placeholder="Nama supplier..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Keterangan</label>
+              <input type="text" class="form-control" placeholder="Keterangan (opsional)..." />
+            </div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:8px">
+            <button class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><polyline points="20 6 9 17 4 12"/></svg>
+              Simpan Data
+            </button>
+            <button class="btn btn-outline">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="full-card">
+        <div class="card-header">
+          <div class="card-title">Riwayat Stok Masuk</div>
+          <div class="filter-tabs">
+            <span class="filter-tab active">Semua</span>
+            <span class="filter-tab">Hari Ini</span>
+            <span class="filter-tab">Minggu Ini</span>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr><th>No. Transaksi</th><th>Tanggal</th><th>Kode Barang</th><th>Nama Barang</th><th>Jumlah Masuk</th><th>Supplier</th><th>Keterangan</th></tr>
+            </thead>
+            <tbody id="masuk-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        &copy; 2024 <span>PT. Sinarmas Oleochemical</span>. All rights reserved.
+      </div>
+      <span>Warehouse Control System v1.0</span>
+    </footer>
+  </div>
+
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>
